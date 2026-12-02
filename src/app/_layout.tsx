@@ -1,18 +1,38 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Stack } from "expo-router";
+import { TaskProvider } from "../context/TaskContext";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <TaskProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: "#1E293B",
+          },
+          headerTintColor: "#FFFFFF",
+          headerTitleStyle: {
+            fontWeight: "bold",
+          },
+          contentStyle: {
+            backgroundColor: "#F1F5F9",
+          },
+        }}
+      >
+        <Stack.Screen
+          name="index"
+          options={{ title: "Studiju plānotājs" }}
+        />
+
+        <Stack.Screen
+          name="add"
+          options={{ title: "Jauns uzdevums" }}
+        />
+
+        <Stack.Screen
+          name="edit/[id]"
+          options={{ title: "Rediģēt uzdevumu" }}
+        />
+      </Stack>
+    </TaskProvider>
   );
 }

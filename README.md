@@ -1,56 +1,145 @@
-# Welcome to your Expo app 👋
+# Studiju plānotājs
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Studiju kurss:** Modernās programmēšanas valodas un platformas (DE0598)  
+**Praktiskais darbs:** Nr. 6  
+**Projekta versija:** 1.0.0
 
-## Get started
+## 1. Projekta apraksts
 
-1. Install dependencies
+“Studiju plānotājs” ir mobilās lietotnes prototips, kas palīdz studentiem organizēt studiju uzdevumus, pārvaldīt izpildes termiņus un sekot līdzi uzdevumu izpildes progresam. Dati tiek glabāti lokāli, tāpēc pamatfunkcionalitātei nav nepieciešams serveris vai interneta savienojums.
 
-   ```bash
-   npm install
-   ```
+## 2. Funkcionalitāte
 
-2. Start the app
+- Studiju uzdevumu saraksta attēlošana un tukša saraksta apstrāde.
+- Uzdevumu pievienošana, rediģēšana un dzēšana ar apstiprinājumu.
+- Izpildes statusa maiņa.
+- Obligātā nosaukuma un datuma validācija.
+- Neobligāta termiņa izvēle kalendārā latviešu valodā.
+- Filtrēšana pēc izpildes statusa: visi, aktīvie un izpildītie uzdevumi.
+- Izpildīto uzdevumu progresa attēlošana procentos.
+- Nokavēto, neizpildīto uzdevumu izcelšana sarkanā krāsā.
+- Lokāla uzdevumu saglabāšana un atjaunošana pēc lietotnes atkārtotas palaišanas.
 
-   ```bash
-   npx expo start
-   ```
+## 3. Izmantotās tehnoloģijas
 
-In the output, you'll find options to open the app in a
+| Tehnoloģija | Versija | Pielietojums |
+| --- | --- | --- |
+| Node.js | 24.17.0 | Izstrādes vide |
+| npm | 11.13.0 | Pakotņu pārvaldība |
+| Expo | 58.1.0 | Izstrādes platforma |
+| React | 19.3.0 | Komponentes un stāvokļa pārvaldība |
+| React Native | 0.88.1 | Mobilā lietotāja saskarne |
+| TypeScript | 6.0.3 | Programmēšanas valoda |
+| Expo Router | 58.0.33 | Navigācija |
+| AsyncStorage | 2.2.0 | Lokālā datu glabāšana |
+| React Native Calendars | 1.1314.0 | Termiņa izvēle |
+| React Native Web | 0.21.4 | Tīmekļa platformas atbalsts |
+| React DOM | 19.3.0 | Saskarnes attēlošana tīmeklī |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 4. Tehnoloģiju izvēles pamatojums
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Mobilās lietotnes “Studiju plānotājs” izstrādei tika izvēlēta starpplatformu (cross-platform) pieeja, izmantojot React Native ietvaru, TypeScript programmēšanas valodu un Expo izstrādes platformu. Mērķplatforma ir Android, vienlaikus saglabājot iespēju pielāgot lietotni iOS un tīmekļa videi, izmantojot kopīgu pirmkodu. Šāda pieeja samazina atsevišķu platformu izstrādei un uzturēšanai nepieciešamo laiku.
 
-## Get a fresh project
+React Native izvēle ir saistīta ar izstrādātāja līdzšinējām zināšanām JavaScript un React tehnoloģijās. TypeScript nodrošina statisko datu tipu pārbaudi, kas palīdz savlaicīgi identificēt kļūdas un uzlabo pirmkoda pārskatāmību. Expo vienkāršo projekta konfigurēšanu, palaišanu un testēšanu, savukārt Expo Router nodrošina navigāciju, izmantojot failu sistēmā definētus maršrutus.
 
-When you're ready, run:
+Lietotnes stāvokļa pārvaldībai tiek izmantots React Context un React Hooks, bet lokālai datu saglabāšanai – AsyncStorage bibliotēka. Šis risinājums ļauj izmantot ierīces lokālo atmiņu, neveidojot serveri vai atsevišķu datubāzi. React Native Calendars nodrošina skārienvadībai piemērotu termiņa izvēles saskarni. Atkārtoti izmantojamas komponentes un datu glabāšanas loģikas nodalīšana atvieglo turpmākās izmaiņas un uzturēšanu.
+
+Galvenie ierobežojumi ir datu sinhronizācijas neesamība starp ierīcēm un lokāli saglabāto datu šifrēšanas trūkums. Sarežģītāku ierīces funkciju integrācijai var būt nepieciešama papildu konfigurācija vai platformai specifisks kods. Tomēr praktiskā darba ietvaros izvēlētā pieeja nodrošina nepieciešamo funkcionalitāti, pārskatāmu arhitektūru un iespēju nākotnē paplašināt lietotni.
+
+## 5. Instalēšana un palaišana
+
+### Priekšnosacījumi
+
+- Node.js un npm (izstrādē izmantotas iepriekš norādītās versijas).
+- Mobilajai testēšanai – Android ierīce ar projektam saderīgu Expo Go versiju vai Android emulators ar atbilstošu Expo klientu.
+
+Atver projekta mapi terminālī un instalē atkarības:
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Ja projektā ir `package-lock.json`, identisku atkarību instalēšanai var izmantot `npm ci` komandas `npm install` vietā.
 
-### Other setup steps
+Palaid izstrādes serveri:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npx expo start
+```
 
-## Learn more
+- Tīmeklis: terminālī nospied `w` vai atver `http://localhost:8081`.
+- Android tālrunis: atver Expo Go un noskenē QR kodu; datoram un tālrunim jābūt savstarpēji sasniedzamiem tīklā.
+- Android emulators: palaid konfigurētu emulatoru un Expo terminālī nospied `a`.
 
-To learn more about developing your project with Expo, look at the following resources:
+TypeScript tipu pārbaude:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx tsc --noEmit
+```
 
-## Join the community
+## 6. Projekta struktūra
 
-Join our community of developers creating universal apps.
+```text
+src/
+├── app/
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   ├── add.tsx
+│   └── edit/
+│       └── [id].tsx
+├── components/
+│   ├── TaskItem.tsx
+│   ├── TaskForm.tsx
+│   └── DatePicker.tsx
+├── context/
+│   └── TaskContext.tsx
+├── services/
+│   └── taskStorage.ts
+├── types/
+│   └── Task.ts
+└── utils/
+    └── dateUtils.ts
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+`app` satur ekrānus un navigāciju, `components` – atkārtoti izmantojamas saskarnes komponentes, `context` – kopīgo stāvokli un uzdevumu pārvaldības loģiku, `services` – datu glabāšanas funkcijas, `types` – datu modeli, bet `utils` – datumu apstrādes palīgfunkcijas.
+
+## 7. Datu modelis un glabāšana
+
+```typescript
+export type Task = {
+  id: string;
+  title: string;
+  dueDate: string | null;
+  isDone: boolean;
+};
+```
+
+| Lauks | Apraksts |
+| --- | --- |
+| id | Unikāls uzdevuma identifikators |
+| title | Obligāts uzdevuma nosaukums |
+| dueDate | Termiņš formātā YYYY-MM-DD vai null |
+| isDone | Izpildes statuss |
+
+Uzdevumu masīvs tiek pārveidots JSON formātā ar `JSON.stringify()` un saglabāts AsyncStorage ar atslēgu `study_tasks`. Palaižot lietotni, dati tiek nolasīti un atjaunoti ar `JSON.parse()`. Nokavējuma statuss netiek glabāts atsevišķi: to aprēķina no lokālā datuma, termiņa un izpildes statusa.
+
+## 8. Ierobežojumi
+
+Dati netiek sinhronizēti starp ierīcēm, AsyncStorage dati nav šifrēti, un lietotnei nav lietotāju kontu vai servera. Dzēšot lietotnes datus, saglabātie uzdevumi var tikt zaudēti. Nokavējuma statuss tiek pārrēķināts renderēšanas laikā, nevis automātiski pusnaktī.
+
+## 9. Pārbaudes scenāriji
+
+- [ ] Lietotne palaižas mobilajā ierīcē vai emulatorā.
+- [ ] Tukšam sarakstam tiek attēlots paziņojums.
+- [ ] Var pievienot uzdevumu un izvēlēties vai noņemt termiņu.
+- [ ] Tukšs nosaukums netiek pieņemts.
+- [ ] Var mainīt statusu, rediģēt un dzēst uzdevumu.
+- [ ] Filtri un progresa indikators darbojas korekti.
+- [ ] Nokavēts neizpildīts uzdevums ir izcelts; šodienas un izpildīti uzdevumi nav izcelti.
+- [ ] Pēc lietotnes aizvēršanas un atkārtotas palaišanas dati saglabājas.
+
+Atzīmēt scenārijus pēc faktiskas pārbaudes.
+
+## 10. Ekrānattēli
+
+Skatīties mapē screenshots.
